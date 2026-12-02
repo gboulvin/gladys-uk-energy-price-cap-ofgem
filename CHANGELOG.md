@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - Ofgem price cap device for the chosen region, payment method and electricity meter: electricity and gas unit rates, daily standing charges and typical annual bills (£, VAT included), read from Ofgem's published workbook with a dependency-free XLSX reader.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, Open-Meteo weather driver, demo scene trigger, action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-uk-energy-price-cap-ofgem/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-uk-energy-price-cap-ofgem/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-uk-energy-price-cap-ofgem/releases/tag/v1.1.0
