@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f1147"/>
+      <stop offset="1" stop-color="#4b1d6e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- bars: a capped price level, one bar per quarter -->
+  <g transform="translate(70 120)">
+    <rect x="0" y="150" width="70" height="140" rx="8" fill="#8f6cd1"/>
+    <rect x="95" y="105" width="70" height="185" rx="8" fill="#a98be0"/>
+    <rect x="190" y="60" width="70" height="230" rx="8" fill="#c2a9ee"/>
+    <rect x="285" y="95" width="70" height="195" rx="8" fill="#ffb81c"/>
+    <!-- the cap line -->
+    <line x1="-20" y1="60" x2="385" y2="60" stroke="#ff4d6d" stroke-width="6" stroke-dasharray="18 10"/>
+    <text x="385" y="45" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="bold" fill="#ff4d6d" text-anchor="end">CAP</text>
+  </g>
+  <!-- lightning bolt -->
+  <g transform="translate(560 130)">
+    <circle cx="90" cy="130" r="110" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M110 20 L40 150 H90 L70 250 L150 105 H100 Z" fill="#ffb81c"/>
+  </g>
+  <text x="70" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="58" font-weight="bold" fill="#ffffff">UK Energy Price Cap</text>
+  <text x="70" y="470" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" fill="#ffb81c">Ofgem</text>
+</svg>

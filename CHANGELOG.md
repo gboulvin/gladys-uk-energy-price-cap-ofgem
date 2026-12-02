@@ -12,6 +12,13 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the UK Energy Price Cap (Ofgem) integration, created from the Gladys JavaScript template.
+- Ofgem price cap device for the chosen region, payment method and electricity meter: electricity and gas unit rates, daily standing charges and typical annual bills (£, VAT included), read from Ofgem's published workbook with a dependency-free XLSX reader.
+- Scene trigger "Price cap changed" (new quarterly period), scene action "Refresh the price cap", dashboard widget "Energy price cap" and the "Check the Ofgem data" button.
+- Manifest texts and documentation in English, French, German and Spanish; the integration is limited to Great Britain (`countries: ["GB"]`) and uses the cloud transport only.
+- Cover image drawn for the integration.
+
+### Removed
+
+- The template's demo devices, Open-Meteo weather driver, demo scene trigger, action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-uk-energy-price-cap-ofgem/commits/main

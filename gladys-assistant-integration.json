@@ -3,177 +3,514 @@
   "type": "device",
   "name": "UK Energy Price Cap (Ofgem)",
   "description": {
-    "en": "Plafond trimestriel Ofgem par région : modèle pour tous les tarifs standard variables",
-    "fr": "Intégration UK Energy Price Cap (Ofgem) pour Gladys Assistant.",
-    "de": "UK Energy Price Cap (Ofgem)-Integration für Gladys Assistant.",
-    "es": "Integración de UK Energy Price Cap (Ofgem) para Gladys Assistant."
+    "en": "Ofgem price cap per UK region: unit rates and standing charges",
+    "fr": "Plafond de prix Ofgem par région du Royaume-Uni : tarifs et abonnement",
+    "de": "Ofgem-Preisdeckel je britischer Region: Arbeitspreise und Grundgebühr",
+    "es": "Límite de precios de Ofgem por región del Reino Unido: tarifas y cuota"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-uk-energy-price-cap-ofgem:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-uk-energy-price-cap-ofgem/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Pick your region, how you pay and your electricity meter. The cap is read from Ofgem's published workbook: no account, no API key.",
+        "fr": "Choisissez votre région, votre mode de paiement et votre compteur d'électricité. Le plafond est lu dans le fichier publié par Ofgem : pas de compte, pas de clé d'API.",
+        "de": "Wählen Sie Region, Zahlungsart und Stromzähler. Der Deckel wird aus der von Ofgem veröffentlichten Datei gelesen: kein Konto, kein API-Schlüssel.",
+        "es": "Elige tu región, la forma de pago y tu contador eléctrico. El límite se lee del archivo publicado por Ofgem: sin cuenta ni clave de API."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.ofgem.gov.uk/energy-regulation/domestic-and-non-domestic/energy-pricing-rules/energy-price-cap/energy-price-cap-default-tariff-levels",
+          "label": {
+            "en": "Ofgem price cap levels",
+            "fr": "Niveaux du plafond Ofgem",
+            "de": "Ofgem-Preisdeckelwerte",
+            "es": "Niveles del límite de Ofgem"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "region",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Region",
+        "fr": "Région",
+        "de": "Region",
+        "es": "Región"
+      },
+      "description": {
+        "en": "Your Ofgem charge restriction region (see your supplier bill).",
+        "fr": "Votre région tarifaire Ofgem (voir votre facture).",
+        "de": "Ihre Ofgem-Tarifregion (siehe Ihre Rechnung).",
+        "es": "Tu región tarifaria de Ofgem (consulta tu factura)."
+      },
+      "required": true,
+      "default": "gb_average",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "gb_average",
+          "label": {
+            "en": "GB average",
+            "fr": "Moyenne GB",
+            "de": "GB-Durchschnitt",
+            "es": "Media de GB"
+          }
+        },
+        {
+          "value": "north_west",
+          "label": {
+            "en": "North West England",
+            "fr": "Nord-Ouest de l'Angleterre",
+            "de": "Nordwestengland",
+            "es": "Noroeste de Inglaterra"
+          }
+        },
+        {
+          "value": "northern",
+          "label": {
+            "en": "North East England",
+            "fr": "Nord-Est de l'Angleterre",
+            "de": "Nordostengland",
+            "es": "Noreste de Inglaterra"
+          }
+        },
+        {
+          "value": "yorkshire",
+          "label": {
+            "en": "Yorkshire",
+            "fr": "Yorkshire",
+            "de": "Yorkshire",
+            "es": "Yorkshire"
+          }
+        },
+        {
+          "value": "northern_scotland",
+          "label": {
+            "en": "North Scotland",
+            "fr": "Nord de l'Écosse",
+            "de": "Nordschottland",
+            "es": "Norte de Escocia"
+          }
+        },
+        {
+          "value": "southern",
+          "label": {
+            "en": "Southern England",
+            "fr": "Sud de l'Angleterre",
+            "de": "Südengland",
+            "es": "Sur de Inglaterra"
+          }
+        },
+        {
+          "value": "southern_scotland",
+          "label": {
+            "en": "South Scotland",
+            "fr": "Sud de l'Écosse",
+            "de": "Südschottland",
+            "es": "Sur de Escocia"
+          }
+        },
+        {
+          "value": "n_wales_and_mersey",
+          "label": {
+            "en": "North Wales and Merseyside",
+            "fr": "Nord du pays de Galles et Merseyside",
+            "de": "Nordwales und Merseyside",
+            "es": "Norte de Gales y Merseyside"
+          }
+        },
+        {
+          "value": "london",
+          "label": {
+            "en": "London",
+            "fr": "Londres",
+            "de": "London",
+            "es": "Londres"
+          }
+        },
+        {
+          "value": "south_east",
+          "label": {
+            "en": "South East England",
+            "fr": "Sud-Est de l'Angleterre",
+            "de": "Südostengland",
+            "es": "Sureste de Inglaterra"
+          }
+        },
+        {
+          "value": "eastern",
+          "label": {
+            "en": "Eastern England",
+            "fr": "Est de l'Angleterre",
+            "de": "Ostengland",
+            "es": "Este de Inglaterra"
+          }
+        },
+        {
+          "value": "east_midlands",
+          "label": {
+            "en": "East Midlands",
+            "fr": "East Midlands",
+            "de": "East Midlands",
+            "es": "East Midlands"
+          }
+        },
+        {
+          "value": "midlands",
+          "label": {
+            "en": "West Midlands",
+            "fr": "West Midlands",
+            "de": "West Midlands",
+            "es": "West Midlands"
+          }
+        },
+        {
+          "value": "southern_western",
+          "label": {
+            "en": "South West England",
+            "fr": "Sud-Ouest de l'Angleterre",
+            "de": "Südwestengland",
+            "es": "Suroeste de Inglaterra"
+          }
+        },
+        {
+          "value": "south_wales",
+          "label": {
+            "en": "South Wales",
+            "fr": "Sud du pays de Galles",
+            "de": "Südwales",
+            "es": "Sur de Gales"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "key": "payment_method",
+      "type": "select",
+      "label": {
+        "en": "Payment method",
+        "fr": "Mode de paiement",
+        "de": "Zahlungsart",
+        "es": "Forma de pago"
       },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "required": true,
+      "default": "other",
+      "options": [
+        {
+          "value": "other",
+          "label": {
+            "en": "Direct Debit / other",
+            "fr": "Prélèvement / autre",
+            "de": "Lastschrift / andere",
+            "es": "Domiciliación / otro"
+          }
+        },
+        {
+          "value": "standard_credit",
+          "label": {
+            "en": "Standard credit",
+            "fr": "Paiement à réception de facture",
+            "de": "Standard-Kredit",
+            "es": "Crédito estándar"
+          }
+        },
+        {
+          "value": "prepayment",
+          "label": {
+            "en": "Prepayment meter",
+            "fr": "Compteur à prépaiement",
+            "de": "Prepaid-Zähler",
+            "es": "Contador de prepago"
+          }
+        }
+      ]
+    },
+    {
+      "key": "electricity_meter",
+      "type": "select",
+      "label": {
+        "en": "Electricity meter",
+        "fr": "Compteur d'électricité",
+        "de": "Stromzähler",
+        "es": "Contador eléctrico"
+      },
+      "required": true,
+      "default": "single",
+      "options": [
+        {
+          "value": "single",
+          "label": {
+            "en": "Single rate",
+            "fr": "Tarif unique",
+            "de": "Einzeltarif",
+            "es": "Tarifa única"
+          }
+        },
+        {
+          "value": "multi",
+          "label": {
+            "en": "Multi-rate (e.g. Economy 7)",
+            "fr": "Multi-tarif (ex. Economy 7)",
+            "de": "Mehrtarif (z. B. Economy 7)",
+            "es": "Multitarifa (p. ej. Economy 7)"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "check_ofgem",
+      "label": {
+        "en": "Check the Ofgem data",
+        "fr": "Vérifier les données Ofgem",
+        "de": "Ofgem-Daten prüfen",
+        "es": "Comprobar los datos de Ofgem"
+      },
+      "timeout_seconds": 90
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_cap_changed",
+      "label": {
+        "en": "Price cap changed",
+        "fr": "Plafond de prix modifié",
+        "de": "Preisdeckel geändert",
+        "es": "Límite de precios modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Ofgem's cap moved to a new quarterly period.",
+        "fr": "Le plafond Ofgem passe à une nouvelle période trimestrielle.",
+        "de": "Der Ofgem-Deckel gilt für einen neuen Quartalszeitraum.",
+        "es": "El límite de Ofgem pasa a un nuevo periodo trimestral."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "payment_method",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Payment method",
+            "fr": "Mode de paiement",
+            "de": "Zahlungsart",
+            "es": "Forma de pago"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "other",
+              "label": {
+                "en": "Direct Debit / other",
+                "fr": "Prélèvement / autre",
+                "de": "Lastschrift / andere",
+                "es": "Domiciliación / otro"
+              }
+            },
+            {
+              "value": "standard_credit",
+              "label": {
+                "en": "Standard credit",
+                "fr": "Paiement à réception de facture",
+                "de": "Standard-Kredit",
+                "es": "Crédito estándar"
+              }
+            },
+            {
+              "value": "prepayment",
+              "label": {
+                "en": "Prepayment meter",
+                "fr": "Compteur à prépaiement",
+                "de": "Prepaid-Zähler",
+                "es": "Contador de prepago"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "period",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Cap period",
+            "fr": "Période du plafond",
+            "de": "Deckelzeitraum",
+            "es": "Periodo del límite"
+          }
+        },
+        {
+          "key": "period_start",
+          "type": "string",
+          "label": {
+            "en": "Period start (date)",
+            "fr": "Début de période (date)",
+            "de": "Zeitraumbeginn (Datum)",
+            "es": "Inicio del periodo (fecha)"
+          }
+        },
+        {
+          "key": "region",
+          "type": "string",
+          "label": {
+            "en": "Region",
+            "fr": "Région",
+            "de": "Region",
+            "es": "Región"
+          }
+        },
+        {
+          "key": "electricity_unit_rate",
+          "type": "number",
+          "label": {
+            "en": "Electricity unit rate (£/kWh)",
+            "fr": "Tarif électricité (£/kWh)",
+            "de": "Strom-Arbeitspreis (£/kWh)",
+            "es": "Tarifa de electricidad (£/kWh)"
+          }
+        },
+        {
+          "key": "electricity_standing_charge",
+          "type": "number",
+          "label": {
+            "en": "Electricity standing charge (£/day)",
+            "fr": "Abonnement électricité (£/jour)",
+            "de": "Strom-Grundgebühr (£/Tag)",
+            "es": "Cuota de electricidad (£/día)"
+          }
+        },
+        {
+          "key": "gas_unit_rate",
+          "type": "number",
+          "label": {
+            "en": "Gas unit rate (£/kWh)",
+            "fr": "Tarif gaz (£/kWh)",
+            "de": "Gas-Arbeitspreis (£/kWh)",
+            "es": "Tarifa de gas (£/kWh)"
+          }
+        },
+        {
+          "key": "gas_standing_charge",
+          "type": "number",
+          "label": {
+            "en": "Gas standing charge (£/day)",
+            "fr": "Abonnement gaz (£/jour)",
+            "de": "Gas-Grundgebühr (£/Tag)",
+            "es": "Cuota de gas (£/día)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_price_cap",
+      "label": {
+        "en": "Refresh the price cap",
+        "fr": "Actualiser le plafond de prix",
+        "de": "Preisdeckel aktualisieren",
+        "es": "Actualizar el límite de precios"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read Ofgem's data now and return the rates.",
+        "fr": "Lit les données Ofgem maintenant et renvoie les tarifs.",
+        "de": "Liest die Ofgem-Daten jetzt und gibt die Preise zurück.",
+        "es": "Lee los datos de Ofgem ahora y devuelve las tarifas."
+      },
+      "timeout_seconds": 90,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "period",
+          "type": "string",
+          "label": {
+            "en": "Cap period",
+            "fr": "Période du plafond",
+            "de": "Deckelzeitraum",
+            "es": "Periodo del límite"
+          }
+        },
+        {
+          "key": "region",
+          "type": "string",
+          "label": {
+            "en": "Region",
+            "fr": "Région",
+            "de": "Region",
+            "es": "Región"
+          }
+        },
+        {
+          "key": "electricity_unit_rate",
+          "type": "number",
+          "label": {
+            "en": "Electricity unit rate (£/kWh)",
+            "fr": "Tarif électricité (£/kWh)",
+            "de": "Strom-Arbeitspreis (£/kWh)",
+            "es": "Tarifa de electricidad (£/kWh)"
+          }
+        },
+        {
+          "key": "electricity_standing_charge",
+          "type": "number",
+          "label": {
+            "en": "Electricity standing charge (£/day)",
+            "fr": "Abonnement électricité (£/jour)",
+            "de": "Strom-Grundgebühr (£/Tag)",
+            "es": "Cuota de electricidad (£/día)"
+          }
+        },
+        {
+          "key": "gas_unit_rate",
+          "type": "number",
+          "label": {
+            "en": "Gas unit rate (£/kWh)",
+            "fr": "Tarif gaz (£/kWh)",
+            "de": "Gas-Arbeitspreis (£/kWh)",
+            "es": "Tarifa de gas (£/kWh)"
+          }
+        },
+        {
+          "key": "gas_standing_charge",
+          "type": "number",
+          "label": {
+            "en": "Gas standing charge (£/day)",
+            "fr": "Abonnement gaz (£/jour)",
+            "de": "Gas-Grundgebühr (£/Tag)",
+            "es": "Cuota de gas (£/día)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "price_cap",
+      "label": {
+        "en": "Energy price cap",
+        "fr": "Plafond des prix de l'énergie",
+        "de": "Energiepreisdeckel",
+        "es": "Límite de precios de energía"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Electricity and gas unit rates and standing charges, cap period.",
+        "fr": "Tarifs et abonnements électricité et gaz, période du plafond.",
+        "de": "Strom- und Gas-Arbeitspreise, Grundgebühren und Deckelzeitraum.",
+        "es": "Tarifas y cuotas de electricidad y gas, periodo del límite."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 90
     }
-  ]
+  ],
+  "countries": ["GB"]
 }
